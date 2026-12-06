@@ -62,9 +62,22 @@
   /* ---------- Apparition au défilement ---------- */
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
+    /* Une fois entré, l'élément perd .reveal : sa transition d'entrée n'écrase plus celles du survol */
+    function settle(el) {
+      el.classList.remove("reveal", "is-visible");
+      el.style.removeProperty("--stagger");
+    }
+    var STAGGER = [0, 60, 100, 130, 150];
     var io = new IntersectionObserver(function (entries) {
+      var n = 0;
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        /* Décalage entre éléments entrant ensemble, écarts dégressifs (60, 40, 30, 20 ms), plafonné (D-10) */
+        el.style.setProperty("--stagger", STAGGER[Math.min(n++, STAGGER.length - 1)] + "ms");
+        el.classList.add("is-visible");
+        io.unobserve(el);
+        setTimeout(function () { settle(el); }, 400 + 200 + 50);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
     reveals.forEach(function (el) { io.observe(el); });
@@ -125,40 +138,89 @@
       lbCap.textContent = img.alt;
       lbCount.textContent = (current + 1) + " / " + list.length;
     }
+    var closeTimer = 0;
     function open(it) {
       lastFocus = it;
+      clearTimeout(closeTimer);
       lb.hidden = false;
+      lb.offsetWidth; /* point de départ de la transition */
+      lb.classList.add("is-open");
       document.body.classList.add("menu-open");
       inertExcept(lb, true);
       show(visible().indexOf(it));
       lb.querySelector(".lb-close").focus();
     }
     function close() {
-      lb.hidden = true;
+      if (!lb.classList.contains("is-open")) return;
+      lb.classList.remove("is-open");
       document.body.classList.remove("menu-open");
       inertExcept(lb, false);
-      lbImg.removeAttribute("src");
       if (lastFocus) lastFocus.focus();
+      closeTimer = setTimeout(function () { lb.hidden = true; lbImg.removeAttribute("src"); }, 150);
     }
     items.forEach(function (it) { it.addEventListener("click", function () { open(it); }); });
     lb.querySelector(".lb-close").addEventListener("click", close);
     lb.querySelector(".lb-prev").addEventListener("click", function () { show(current - 1); });
     lb.querySelector(".lb-next").addEventListener("click", function () { show(current + 1); });
-    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-stage")) close(); });
+    lb.addEventListener("click", function (e) {
+      if (suppressClick) { suppressClick = false; return; } /* fin d'un balayage, pas un tap */
+      if (e.target === lb || e.target.classList.contains("lb-stage")) close();
+    });
     document.addEventListener("keydown", function (e) {
-      if (lb.hidden) return;
+      if (!lb.classList.contains("is-open")) return;
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") show(current - 1);
       if (e.key === "ArrowRight") show(current + 1);
     });
-    var startX = null;
-    lb.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener("touchend", function (e) {
-      if (startX === null) return;
-      var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-      startX = null;
+    /* Balayage : l'image suit le doigt (1:1), puis change sur distance OU vitesse, sinon revient en place */
+    var stage = lb.querySelector(".lb-stage");
+    var drag = null, suppressClick = false;
+    function currentX() {
+      var t = getComputedStyle(lbImg).transform;
+      return t && t !== "none" ? new DOMMatrixReadOnly(t).m41 : 0;
+    }
+    function settleTo(x, ms, done) {
+      lbImg.style.transition = "transform " + ms + "ms cubic-bezier(0.23, 1, 0.32, 1)";
+      lbImg.style.transform = "translateX(" + x + "px)";
+      clearTimeout(lbImg._t);
+      lbImg._t = setTimeout(function () { lbImg.style.transition = ""; if (done) done(); }, ms);
+    }
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse") return; /* souris : flèches et clavier */
+      clearTimeout(lbImg._t);
+      var x0 = currentX(); /* reprise en vol : on repart de la position actuelle */
+      lbImg.style.transition = "none";
+      lbImg.style.transform = "translateX(" + x0 + "px)";
+      drag = { id: e.pointerId, startX: e.clientX - x0, lastX: e.clientX, lastT: e.timeStamp, v: 0, moved: false };
     });
+    stage.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(e.clientX - drag.lastX) > 3) { drag.moved = true; stage.setPointerCapture(e.pointerId); }
+      var dt = e.timeStamp - drag.lastT;
+      if (dt > 0) drag.v = 0.8 * ((e.clientX - drag.lastX) / dt) + 0.2 * drag.v;
+      drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+      lbImg.style.transform = "translateX(" + dx + "px)";
+    });
+    function release(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.startX, v = drag.v, w = stage.clientWidth;
+      suppressClick = drag.moved;
+      drag = null;
+      var go = (Math.abs(dx) > w * 0.25 || Math.abs(v) > 0.5) && e.type !== "pointercancel";
+      if (!go || (dx === 0)) { settleTo(0, 200); return; }
+      var dir = dx < 0 ? 1 : -1;
+      if (reduceMotion) { lbImg.style.transform = ""; show(current + dir); return; }
+      settleTo(-dir * w, 160, function () {
+        show(current + dir);
+        lbImg.style.transition = "none";
+        lbImg.style.transform = "translateX(" + dir * w * 0.3 + "px)";
+        lbImg.offsetWidth;
+        settleTo(0, 220, function () { lbImg.style.transform = ""; });
+      });
+    }
+    stage.addEventListener("pointerup", release);
+    stage.addEventListener("pointercancel", release);
   }
 
   /* ---------- Formulaire : message prérempli pour WhatsApp ---------- */

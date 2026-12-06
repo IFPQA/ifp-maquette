@@ -35,7 +35,9 @@ def render(page: Path):
     active = meta.get("nav", slug)
     for n in NAV:
         out = out.replace("{{active:" + n + "}}", ' aria-current="page"' if n == active else "")
-    (ROOT / f"{slug}.html").write_text(out, encoding="utf-8")
+    # newline="\n" : même résultat sous Windows, macOS et Linux
+    with open(ROOT / f"{slug}.html", "w", encoding="utf-8", newline="\n") as f:
+        f.write(out)
     print("ok", f"{slug}.html")
 
 

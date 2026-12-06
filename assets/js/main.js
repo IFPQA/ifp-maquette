@@ -5,6 +5,13 @@
   var WA_NUMBER = "22607954040";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Rend inerte (clavier, lecteur d'écran) tout ce qui est hors de l'élément ouvert */
+  function inertExcept(keep, on) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== keep && el.tagName !== "SCRIPT" && !el.contains(keep)) el.inert = on;
+    });
+  }
+
   /* ---------- Menu mobile ---------- */
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("nav");
@@ -13,6 +20,8 @@
     menuBtn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
+    inertExcept(menuBtn.closest("header"), open);
+    if (open) { var first = nav.querySelector("a"); if (first) first.focus(); }
   }
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", function () {
@@ -29,6 +38,26 @@
 
   /* ---------- Année ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Carrousel mobile : indicateur de position ---------- */
+  document.querySelectorAll(".cards.carousel").forEach(function (track) {
+    var n = track.children.length;
+    var dots = document.createElement("div");
+    dots.className = "carousel-dots";
+    dots.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < n; i++) dots.appendChild(document.createElement("span"));
+    track.after(dots);
+    var raf = 0;
+    function update() {
+      raf = 0;
+      var step = track.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      var idx = track.scrollLeft >= maxScroll - 4 ? n - 1 : Math.round(track.scrollLeft / step);
+      Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle("is-active", j === idx); });
+    }
+    track.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
+  });
 
   /* ---------- Apparition au défilement ---------- */
   var reveals = document.querySelectorAll(".reveal");
@@ -79,6 +108,7 @@
     });
 
     var lb = document.querySelector(".lightbox");
+    document.body.appendChild(lb); /* hors de <main>, pour pouvoir rendre la page inerte derrière */
     var lbImg = lb.querySelector(".lb-stage img");
     var lbCap = lb.querySelector(".lb-caption");
     var lbCount = lb.querySelector(".lb-count");
@@ -99,12 +129,14 @@
       lastFocus = it;
       lb.hidden = false;
       document.body.classList.add("menu-open");
+      inertExcept(lb, true);
       show(visible().indexOf(it));
       lb.querySelector(".lb-close").focus();
     }
     function close() {
       lb.hidden = true;
       document.body.classList.remove("menu-open");
+      inertExcept(lb, false);
       lbImg.removeAttribute("src");
       if (lastFocus) lastFocus.focus();
     }
@@ -139,16 +171,43 @@
       });
     }
 
+    var MSG = {
+      nom: "Indiquez votre nom et prénom.",
+      telephone: "Indiquez un numéro de téléphone (8 chiffres au moins).",
+      formation: "Choisissez une formation dans la liste."
+    };
+    function check(name) {
+      var field = form.elements[name];
+      var err = form.querySelector('[data-err="' + name + '"]');
+      var v = field.value.trim();
+      var bad = name === "telephone" ? v.replace(/\D/g, "").length < 8 : !v;
+      field.setAttribute("aria-invalid", String(bad));
+      err.id = err.id || "err-" + name;
+      if (bad) field.setAttribute("aria-describedby", err.id); else field.removeAttribute("aria-describedby");
+      err.textContent = bad ? MSG[name] : "";
+      return !bad;
+    }
+    /* Validation à la sortie du champ, puis en direct une fois l'erreur affichée */
+    Object.keys(MSG).forEach(function (name) {
+      var field = form.elements[name];
+      field.addEventListener("blur", function () { if (field.value.trim() || field.getAttribute("aria-invalid")) check(name); });
+      field.addEventListener(field.tagName === "SELECT" ? "change" : "input", function () {
+        if (field.getAttribute("aria-invalid") === "true") check(name);
+      });
+    });
+
+    var submitBtn = form.querySelector('[type="submit"]');
+    var submitHTML = submitBtn.innerHTML;
+    var status = document.createElement("p");
+    status.className = "form-status";
+    status.setAttribute("role", "status");
+    form.appendChild(status);
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var firstBad = null;
-      ["nom", "telephone", "formation"].forEach(function (name) {
-        var field = form.elements[name];
-        var err = form.querySelector('[data-err="' + name + '"]');
-        var bad = !field.value.trim();
-        field.setAttribute("aria-invalid", String(bad));
-        err.textContent = bad ? "Ce champ est requis." : "";
-        if (bad && !firstBad) firstBad = field;
+      Object.keys(MSG).forEach(function (name) {
+        if (!check(name) && !firstBad) firstBad = form.elements[name];
       });
       if (firstBad) { firstBad.focus(); return; }
       var lines = [
@@ -159,7 +218,24 @@
       ];
       if (form.ville.value.trim()) lines.push("Ville : " + form.ville.value.trim());
       if (form.message.value.trim()) lines.push("", form.message.value.trim());
-      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Ouverture de WhatsApp…";
+      window.open(url, "_blank", "noopener");
+      setTimeout(function () {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitHTML;
+        status.innerHTML = "";
+        var t = document.createElement("strong");
+        t.textContent = "Message prêt dans WhatsApp. ";
+        var span = document.createElement("span");
+        span.textContent = "Il ne reste qu’à appuyer sur Envoyer. WhatsApp ne s’est pas ouvert ? ";
+        var a = document.createElement("a");
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Ouvrir le message";
+        status.append(t, span, a);
+        status.classList.add("is-visible");
+      }, 600);
     });
   }
 

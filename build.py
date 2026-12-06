@@ -7,6 +7,10 @@ absolues (canonical, og:url, og:image) :
   Windows (PowerShell) : $env:IFPQA_SITE_URL="https://exemple.bf"; python build.py
   macOS / Linux        : IFPQA_SITE_URL=https://exemple.bf python build.py
 
+La feuille assets/css/styles.css (source, commentée) est aussi réduite en
+assets/css/styles.min.css, celle que chargent les pages : ne pas modifier
+le fichier .min.css à la main.
+
 Chaque page de src/pages commence par un commentaire meta JSON :
 <!--meta {"title": "...", "description": "...", "nav": "formations"} -->
 """
@@ -58,7 +62,20 @@ def render(page: Path):
     print("ok", f"{slug}.html")
 
 
+def minify_css():
+    """Réduit styles.css (commentaires et espaces) : la feuille bloque l'affichage."""
+    css = (ROOT / "assets/css/styles.css").read_text(encoding="utf-8")
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = css.replace(";}", "}").strip()
+    with open(ROOT / "assets/css/styles.min.css", "w", encoding="utf-8", newline="\n") as f:
+        f.write(css + "\n")
+    print("ok", "assets/css/styles.min.css")
+
+
 if __name__ == "__main__":
+    minify_css()
     if not SITE_URL:
         print("info : IFPQA_SITE_URL non défini, canonical et og:url omis (voir l'en-tête de build.py)")
     for p in sorted((SRC / "pages").glob("*.html")):

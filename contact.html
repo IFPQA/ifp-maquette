@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Contact – IFPQA Ouagadougou</title>
   <meta name="description" content="Contactez l’Institut de Formation Professionnelle Québec Afrique : téléphone, WhatsApp, e-mail. 10 BP 649 Ouagadougou 10, Burkina Faso.">
-  <meta name="theme-color" content="#1B1F5E">
+  <meta name="theme-color" content="#fffdf9">
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -22,7 +22,8 @@
   <meta name="twitter:image" content="assets/img/og-image.jpg">
   <link rel="icon" type="image/png" href="assets/img/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/css/styles.min.css">
   
 </head>
 <body>
@@ -92,44 +93,32 @@
     <div class="reveal">
       <span class="eyebrow">Nous joindre</span>
       <h2>Appelez ou écrivez-nous</h2>
-      <div class="contact-cards">
-        <a class="contact-card" href="https://wa.me/22607954040" target="_blank" rel="noopener">
-          <span class="ic-wrap wa"><svg class="ic"><use href="#i-wa"/></svg></span>
-          <span><small>WhatsApp</small><strong>+226 07 95 40 40</strong></span>
-        </a>
-        <a class="contact-card" href="https://wa.me/22607850101" target="_blank" rel="noopener">
-          <span class="ic-wrap wa"><svg class="ic"><use href="#i-wa"/></svg></span>
-          <span><small>WhatsApp</small><strong>+226 07 85 01 01</strong></span>
-        </a>
-        <a class="contact-card" href="tel:+22674965858">
-          <span class="ic-wrap"><svg class="ic"><use href="#i-phone"/></svg></span>
-          <span><small>Mobile</small><strong>+226 74 96 58 58</strong></span>
-        </a>
-        <a class="contact-card" href="tel:+22670818850">
-          <span class="ic-wrap"><svg class="ic"><use href="#i-phone"/></svg></span>
-          <span><small>Mobile</small><strong>+226 70 81 88 50</strong></span>
-        </a>
-        <a class="contact-card" href="tel:+22625371122">
-          <span class="ic-wrap"><svg class="ic"><use href="#i-phone"/></svg></span>
-          <span><small>Téléphone fixe</small><strong>+226 25 37 11 22</strong></span>
-        </a>
-        <a class="contact-card" href="mailto:ifp.qa.bf@gmail.com">
-          <span class="ic-wrap"><svg class="ic"><use href="#i-mail"/></svg></span>
-          <span><small>E-mail</small><strong>ifp.qa.bf@gmail.com</strong></span>
-        </a>
-        <div class="contact-card">
-          <span class="ic-wrap"><svg class="ic"><use href="#i-pin"/></svg></span>
-          <span><small>Adresse postale</small><strong>10 BP 649 Ouagadougou 10</strong></span>
-        </div>
-        <div class="contact-card">
-          <span class="ic-wrap"><svg class="ic"><use href="#i-building"/></svg></span>
-          <span><small>Zones desservies</small><strong>Ouaga 2000 · Bobo-Dioulasso</strong></span>
-        </div>
-        <a class="contact-card span-2" href="https://www.facebook.com/profile.php?id=100063671827435" target="_blank" rel="noopener">
-          <span class="ic-wrap"><svg class="ic"><use href="#i-fb"/></svg></span>
-          <span><small>Facebook</small><strong>Institut de Formation Professionnelle Québec Afrique</strong></span>
-        </a>
-      </div>
+      <a class="contact-primary" href="https://wa.me/22607954040" target="_blank" rel="noopener">
+        <span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>
+        <span><small>WhatsApp</small><strong>+226 07 95 40 40</strong></span>
+        <svg class="ic contact-primary-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+
+      <h3 class="contact-group-title">Téléphone et WhatsApp</h3>
+      <ul class="contact-list">
+        <li><a href="https://wa.me/22607850101" target="_blank" rel="noopener"><span class="ic-wrap wa"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><strong>+226 07 85 01 01</strong></span></a></li>
+        <li><a href="tel:+22674965858"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Mobile</small><strong>+226 74 96 58 58</strong></span></a></li>
+        <li><a href="tel:+22670818850"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Mobile</small><strong>+226 70 81 88 50</strong></span></a></li>
+        <li><a href="tel:+22625371122"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Téléphone fixe</small><strong>+226 25 37 11 22</strong></span></a></li>
+      </ul>
+
+      <h3 class="contact-group-title">E-mail et Facebook</h3>
+      <ul class="contact-list">
+        <li><a href="mailto:ifp.qa.bf@gmail.com"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>E-mail</small><strong>ifp.qa.bf@gmail.com</strong></span></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100063671827435" target="_blank" rel="noopener"><span class="ic-wrap"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg></span><span><small>Facebook</small><strong>Institut de Formation Professionnelle Québec Afrique</strong></span></a></li>
+      </ul>
+
+      <h3 class="contact-group-title">Adresse</h3>
+      <dl class="contact-info">
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Adresse postale</dt><dd>10 BP 649 Ouagadougou 10</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Zones desservies</dt><dd>Ouaga 2000 · Bobo-Dioulasso</dd></div>
+      </dl>
+      <a class="link-arrow" href="#plan">Voir le plan d’accès<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
 
     <div class="reveal">

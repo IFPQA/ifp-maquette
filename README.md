@@ -1,9 +1,9 @@
-# Maquette – Site vitrine IFPQA
+# Site vitrine IFPQA
 
-Proposition de maquette réalisée par HABEK pour l’Institut de Formation Professionnelle Québec Afrique (Ouagadougou).
-Maquette non validée par l’IFPQA. Ne pas publier sans son accord.
+Site de l’Institut de Formation Professionnelle Québec Afrique (Ouagadougou), réalisé par HABEK.
+Contenu validé par IFPQA (décembre 2026).
 
-## Lancer la maquette
+## Lancer le site en local
 
 Depuis ce dossier :
 
@@ -12,7 +12,7 @@ python -m http.server 8080
 ```
 
 Puis ouvrir http://localhost:8080 dans le navigateur.
-Un double-clic sur `index.html` fonctionne aussi. Les polices viennent de Google Fonts : il faut une connexion internet pour avoir le rendu exact.
+Un double-clic sur `index.html` fonctionne aussi. Les polices (Barlow, Barlow Condensed) sont hébergées dans `assets/fonts/` : aucune connexion n’est nécessaire.
 
 ## Présenter sur smartphone
 
@@ -28,17 +28,25 @@ Pour tester sur ordinateur : outils de développement de Chrome (F12), puis mode
 index.html … contact.html   pages générées (ne pas modifier directement)
 src/partials/                en-tête, pied de page, icônes, gabarit commun
 src/pages/                   contenu de chaque page
-assets/css/styles.css        styles (mobile d’abord)
+assets/css/styles.css        styles (mobile d’abord), source à modifier
+assets/css/styles.min.css    version réduite générée par build.py (ne pas modifier)
+assets/fonts/                polices WOFF2
 assets/js/main.js            menu, galerie, formulaire WhatsApp
-assets/img/                  photos de l’IFPQA (WebP 400/800/1400 px), logo
+assets/img/                  photos d’IFPQA (WebP 400/800/1400 px), logo
 build.py                     assemble src/ en pages HTML
 ```
 
 Après une modification dans `src/`, lancer `python build.py`.
 
-## Avant une mise en ligne
+## Mise en ligne
 
-- Faire valider par l’IFPQA les tarifs, horaires, adresse précise et numéros.
-- Retirer `<meta name="robots" content="noindex">` dans `src/partials/layout.html`.
-- Retirer la mention « Proposition de maquette réalisée par HABEK » dans `src/partials/footer.html`.
-- Plan d’accès ajouté sur la page Contact (emplacement fourni par l’IFPQA en décembre 2026 : Patte d’Oie, Ouagadougou, code Google 8FGW+VP3). Frais d’inscription de 25 000 F confirmés à la même date.
+1. Construire avec l’adresse définitive, pour obtenir canonical, og:url et une og:image absolue :
+   - Windows (PowerShell) : `$env:IFPQA_SITE_URL="https://exemple.bf"; python build.py`
+   - macOS / Linux : `IFPQA_SITE_URL=https://exemple.bf python build.py`
+2. Publier le dossier (pages HTML, `assets/`), sans `src/`, `_audit/` ni `build.py`.
+3. Activer la compression gzip ou brotli chez l’hébergeur (HTML, CSS, JS).
+
+## En attente d’IFPQA
+
+- Numéro de téléphone à remplacer (lequel, et par quel numéro).
+- Nouvelles photos pour la galerie : 3 tailles WebP (400, 800 et 1400 px) dans `assets/img/`, une entrée par photo dans `src/pages/galerie.html`.

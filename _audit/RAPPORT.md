@@ -2,7 +2,7 @@
 
 Branche `claude/ameliorations-ifp`, un commit par phase. Rien n'a été poussé.
 Source de vérité inchangée : `src/` et `assets/`, pages régénérées par `python build.py`.
-Le `noindex`, la mention « maquette non validée » et la mention HABEK sont toujours en place.
+Mise à jour : IFPQA a validé le site ; les mentions de maquette et le `noindex` sont retirés (voir §8).
 
 ## 1. En bref
 
@@ -132,3 +132,18 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
 - `python build.py` régénère les pages et `assets/css/styles.min.css`. Les pages chargent cette version minifiée ; on ne modifie que `styles.css`.
 - Avec l'adresse définitive, `IFPQA_SITE_URL=https://… python build.py` ajoute canonical, og:url et une og:image absolue.
 - Avant l'ouverture : retirer `noindex` et la mention HABEK (liste dans le README), et activer la compression gzip ou brotli chez l'hébergeur.
+
+## 8. Mise à jour après validation par IFPQA
+
+- **Version finale** : plus de « maquette » ni de « non validée par IFPQA ».
+  - Pied de page : « Site réalisé par HABEK ».
+  - `noindex` retiré.
+  - README réécrit pour la mise en ligne.
+  - Les tournures de source tierce sont réécrites (« tarifs communiqués par IFPQA », « À confirmer auprès de l’institut », « IFPQA indique que… », « Photos publiées par IFPQA… »).
+- **Deux engins ou plus**, aligné partout :
+  - carte de l’accueil, étape et FAQ d’Admission ;
+  - nouvelle ligne « Plus de deux engins · 3 mois : Sur demande » dans les 4 blocs de tarifs (accueil, Formations) ;
+  - mention « au-delà de deux engins, prix sur demande » dans les notes et la FAQ des tarifs.
+- **Phrase du héros** : « une formation théorique et pratique, en classe et sur de vrais engins ».
+- **Textes d’interface** (§6, point 6) : validés.
+- **Toujours en attente** : le numéro à remplacer et les nouvelles photos de la galerie.

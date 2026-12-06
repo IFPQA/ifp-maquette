@@ -426,6 +426,8 @@ a.card:active { transform: scale(.98); }
 .kv .kv-wide { grid-column: span 2; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); margin: 18px 0; }
 table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+/* Coût et durée ne se coupent jamais ; seule la formule peut passer à la ligne */
+td:nth-child(n+2), th:nth-child(n+2) { white-space: nowrap; }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
 th { font: 700 .82rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-muted); background: var(--color-surface-alt); }
 tr:last-child td { border-bottom: 0; }
@@ -553,7 +555,7 @@ td strong { font-family: var(--font-display); font-size: 1.25rem; color: var(--c
 .social .ic { width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: var(--color-facebook); color: var(--color-on-inverse); }
 .footer-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .88rem; display: grid; gap: 4px; }
 .footer-bottom p { margin: 0; }
-.mockup-note { color: rgba(255, 255, 255, .5); }
+.footer-credit { color: rgba(255, 255, 255, .7); }
 
 /* ---------- Animation d'apparition ---------- */
 /* ---------- Mouvement (Phase 4) ---------- */

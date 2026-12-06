@@ -3,6 +3,7 @@
   "use strict";
 
   var WA_NUMBER = "22607954040";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Menu mobile ---------- */
   var menuBtn = document.querySelector(".menu-btn");
@@ -54,7 +55,7 @@
         var a = byId[en.target.id];
         if (a) {
           a.classList.add("is-active");
-          a.parentNode.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+          a.parentNode.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: reduceMotion ? "auto" : "smooth" });
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });

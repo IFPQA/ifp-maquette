@@ -42,7 +42,7 @@
   --facebook: #1877f2;
 
   /* ---- 2. Sémantiques : le rôle de chaque couleur ---- */
-  --color-bg: var(--color-bg);
+  --color-bg: var(--paper);
   --color-surface: var(--white);
   --color-surface-alt: var(--sand-100);
   --color-surface-alt-2: var(--sand-200);

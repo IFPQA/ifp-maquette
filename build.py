@@ -2,10 +2,11 @@
 
 Usage : python build.py
 
-Pour la mise en ligne, indiquer l'adresse du site afin d'obtenir des URL
-absolues (canonical, og:url, og:image) :
-  Windows (PowerShell) : $env:IFPQA_SITE_URL="https://exemple.bf"; python build.py
-  macOS / Linux        : IFPQA_SITE_URL=https://exemple.bf python build.py
+L'adresse du site (https://ifpqa.com) sert aux URL absolues : canonical,
+og:url, og:image, données structurées, robots.txt et sitemap.xml.
+Pour construire avec une autre adresse (préproduction, par exemple) :
+  Windows (PowerShell) : $env:IFPQA_SITE_URL="https://test.ifpqa.com"; python build.py
+  macOS / Linux        : IFPQA_SITE_URL=https://test.ifpqa.com python build.py
 
 La feuille assets/css/styles.css (source, commentée) est aussi réduite en
 assets/css/styles.min.css, celle que chargent les pages : ne pas modifier
@@ -21,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
-SITE_URL = os.environ.get("IFPQA_SITE_URL", "").rstrip("/")
+SITE_URL = os.environ.get("IFPQA_SITE_URL", "https://ifpqa.com").rstrip("/")
 NAV = ["index", "formations", "admission", "institut", "galerie", "contact"]
 
 
@@ -41,6 +42,7 @@ def render(page: Path):
     out = out.replace("{{footer}}", read("footer"))
     out = out.replace("{{main}}", body)
     out = out.replace("{{head_extra}}", meta.get("head_extra", ""))
+    out = out.replace("{{site_url}}", SITE_URL)
     for key in ("title", "description"):
         out = out.replace("{{" + key + "}}", meta[key])
     path = "" if slug == "index" else f"{slug}.html"
@@ -74,9 +76,25 @@ def minify_css():
     print("ok", "assets/css/styles.min.css")
 
 
+def write_seo_files():
+    """robots.txt et sitemap.xml, à la racine du site."""
+    if not SITE_URL:
+        return
+    with open(ROOT / "robots.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    urls = "".join(
+        f"  <url><loc>{SITE_URL}/{'' if n == 'index' else n + '.html'}</loc></url>\n" for n in NAV
+    )
+    with open(ROOT / "sitemap.xml", "w", encoding="utf-8", newline="\n") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    print("ok", "robots.txt, sitemap.xml")
+
+
 if __name__ == "__main__":
     minify_css()
     if not SITE_URL:
-        print("info : IFPQA_SITE_URL non défini, canonical et og:url omis (voir l'en-tête de build.py)")
+        print("info : IFPQA_SITE_URL vide, URL absolues omises (voir l'en-tête de build.py)")
     for p in sorted((SRC / "pages").glob("*.html")):
         render(p)
+    write_seo_files()

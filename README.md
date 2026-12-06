@@ -40,11 +40,12 @@ Après une modification dans `src/`, lancer `python build.py`.
 
 ## Mise en ligne
 
-1. Construire avec l’adresse définitive, pour obtenir canonical, og:url et une og:image absolue :
-   - Windows (PowerShell) : `$env:IFPQA_SITE_URL="https://exemple.bf"; python build.py`
-   - macOS / Linux : `IFPQA_SITE_URL=https://exemple.bf python build.py`
-2. Publier le dossier (pages HTML, `assets/`), sans `src/`, `_audit/` ni `build.py`.
-3. Activer la compression gzip ou brotli chez l’hébergeur (HTML, CSS, JS).
+Adresse : **https://ifpqa.com**, réglée par défaut dans `build.py`. `python build.py` produit les URL absolues (canonical, og:url, og:image, données structurées), `robots.txt` et `sitemap.xml`.
+
+1. Lancer `python build.py`. Pour une préproduction sur une autre adresse : `IFPQA_SITE_URL=https://test.ifpqa.com python build.py` (sous PowerShell : `$env:IFPQA_SITE_URL="https://test.ifpqa.com"; python build.py`).
+2. Publier à la racine de ifpqa.com : les pages HTML, `assets/`, `robots.txt` et `sitemap.xml`, sans `src/`, `_audit/` ni `build.py`.
+3. Chez l’hébergeur : activer HTTPS, rediriger `www.ifpqa.com` vers `ifpqa.com`, et activer la compression gzip ou brotli (HTML, CSS, JS).
+4. Après la mise en ligne : déclarer `https://ifpqa.com/sitemap.xml` dans Google Search Console.
 
 ## En attente d’IFPQA
 

@@ -59,32 +59,6 @@
     update();
   });
 
-  /* ---------- Apparition au défilement ---------- */
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    /* Une fois entré, l'élément perd .reveal : sa transition d'entrée n'écrase plus celles du survol */
-    function settle(el) {
-      el.classList.remove("reveal", "is-visible");
-      el.style.removeProperty("--stagger");
-    }
-    var STAGGER = [0, 60, 100, 130, 150];
-    var io = new IntersectionObserver(function (entries) {
-      var n = 0;
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        /* Décalage entre éléments entrant ensemble, écarts dégressifs (60, 40, 30, 20 ms), plafonné (D-10) */
-        el.style.setProperty("--stagger", STAGGER[Math.min(n++, STAGGER.length - 1)] + "ms");
-        el.classList.add("is-visible");
-        io.unobserve(el);
-        setTimeout(function () { settle(el); }, 400 + 200 + 50);
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-visible"); });
-  }
-
   /* ---------- Puces de navigation (page Formations) ---------- */
   var chips = document.querySelectorAll(".chips-nav a");
   if (chips.length && "IntersectionObserver" in window) {
@@ -112,11 +86,20 @@
   if (gallery) {
     var items = Array.prototype.slice.call(gallery.querySelectorAll("button"));
     var filterBtns = document.querySelectorAll(".filters button");
+    var emptyMsg = null;
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var f = btn.dataset.filter;
         filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
         items.forEach(function (it) { it.hidden = f !== "all" && it.dataset.cat !== f; });
+        var none = items.every(function (it) { return it.hidden; });
+        if (!emptyMsg) {
+          emptyMsg = document.createElement("p");
+          emptyMsg.className = "note";
+          emptyMsg.setAttribute("role", "status");
+          items[0].parentNode.after(emptyMsg);
+        }
+        emptyMsg.textContent = none ? "Aucune photo dans cette catégorie pour le moment." : "";
       });
     });
 
@@ -284,19 +267,20 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Ouverture de WhatsApp…";
       window.open(url, "_blank", "noopener");
+      /* La confirmation paraît tout de suite (réponse directe au clic, pas de saut différé) */
+      status.innerHTML = "";
+      var t = document.createElement("strong");
+      t.textContent = "Message prêt dans WhatsApp. ";
+      var span = document.createElement("span");
+      span.textContent = "Il ne reste qu’à appuyer sur Envoyer. WhatsApp ne s’est pas ouvert ? ";
+      var a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Ouvrir le message";
+      status.append(t, span, a);
+      status.classList.add("is-visible");
       setTimeout(function () {
         submitBtn.disabled = false;
         submitBtn.innerHTML = submitHTML;
-        status.innerHTML = "";
-        var t = document.createElement("strong");
-        t.textContent = "Message prêt dans WhatsApp. ";
-        var span = document.createElement("span");
-        span.textContent = "Il ne reste qu’à appuyer sur Envoyer. WhatsApp ne s’est pas ouvert ? ";
-        var a = document.createElement("a");
-        a.href = url; a.target = "_blank"; a.rel = "noopener";
-        a.textContent = "Ouvrir le message";
-        status.append(t, span, a);
-        status.classList.add("is-visible");
       }, 600);
     });
   }

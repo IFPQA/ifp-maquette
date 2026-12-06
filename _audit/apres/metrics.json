@@ -1,0 +1,470 @@
+{
+ "index@390": {
+  "libre": {
+   "lcp": 100,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 8,
+   "kb": 1081,
+   "reqs": 23,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1152,
+   "cls": 0.0002,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 8,
+   "kb": 655,
+   "reqs": 15,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "index@768": {
+  "libre": {
+   "lcp": 80,
+   "cls": 0,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 8,
+   "kb": 1081,
+   "reqs": 23,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1168,
+   "cls": 0.0008,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 8,
+   "kb": 655,
+   "reqs": 15,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "index@1440": {
+  "libre": {
+   "lcp": 128,
+   "cls": 0,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 1144,
+   "reqs": 23,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 2740,
+   "cls": 0.0007,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 823,
+   "reqs": 17,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "formations@390": {
+  "libre": {
+   "lcp": 88,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 7,
+   "kb": 666,
+   "reqs": 15,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1112,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 7,
+   "kb": 478,
+   "reqs": 12,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "formations@768": {
+  "libre": {
+   "lcp": 88,
+   "cls": 0,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 7,
+   "kb": 666,
+   "reqs": 15,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 2180,
+   "cls": 0,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 7,
+   "kb": 478,
+   "reqs": 12,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "formations@1440": {
+  "libre": {
+   "lcp": 116,
+   "cls": 0.0002,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 748,
+   "reqs": 16,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 2432,
+   "cls": 0.0002,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 643,
+   "reqs": 14,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "admission@390": {
+  "libre": {
+   "lcp": 60,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 7,
+   "kb": 284,
+   "reqs": 10,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1124,
+   "cls": 0.0275,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 7,
+   "kb": 284,
+   "reqs": 10,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "admission@768": {
+  "libre": {
+   "lcp": 68,
+   "cls": 0.0008,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 7,
+   "kb": 284,
+   "reqs": 10,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1084,
+   "cls": 0.0006,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 7,
+   "kb": 284,
+   "reqs": 10,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "admission@1440": {
+  "libre": {
+   "lcp": 108,
+   "cls": 0.0005,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 399,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 2364,
+   "cls": 0.0004,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 399,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "institut@390": {
+  "libre": {
+   "lcp": 76,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 7,
+   "kb": 558,
+   "reqs": 15,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1352,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 7,
+   "kb": 423,
+   "reqs": 12,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "institut@768": {
+  "libre": {
+   "lcp": 68,
+   "cls": 0,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 7,
+   "kb": 558,
+   "reqs": 15,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1368,
+   "cls": 0,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 7,
+   "kb": 423,
+   "reqs": 12,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "institut@1440": {
+  "libre": {
+   "lcp": 84,
+   "cls": 0,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 690,
+   "reqs": 16,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 3172,
+   "cls": 0.0002,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 556,
+   "reqs": 13,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "galerie@390": {
+  "libre": {
+   "lcp": 76,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 6,
+   "kb": 827,
+   "reqs": 37,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1136,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 6,
+   "kb": 604,
+   "reqs": 25,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "galerie@768": {
+  "libre": {
+   "lcp": 92,
+   "cls": 0.0002,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 6,
+   "kb": 827,
+   "reqs": 37,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1108,
+   "cls": 0.0002,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 6,
+   "kb": 723,
+   "reqs": 31,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "galerie@1440": {
+  "libre": {
+   "lcp": 96,
+   "cls": 0.0004,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 7,
+   "kb": 923,
+   "reqs": 38,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 2816,
+   "cls": 0.0004,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 7,
+   "kb": 819,
+   "reqs": 32,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "contact@390": {
+  "libre": {
+   "lcp": 68,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 8,
+   "kb": 315,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1172,
+   "cls": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "fonts": 8,
+   "kb": 315,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "contact@768": {
+  "libre": {
+   "lcp": 84,
+   "cls": 0,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 8,
+   "kb": 315,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 1188,
+   "cls": 0,
+   "scrollW": 768,
+   "clientW": 768,
+   "fonts": 8,
+   "kb": 315,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ },
+ "contact@1440": {
+  "libre": {
+   "lcp": 72,
+   "cls": 0,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 379,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  },
+  "lent": {
+   "lcp": 2248,
+   "cls": 0.0002,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "fonts": 8,
+   "kb": 379,
+   "reqs": 11,
+   "failed": 0,
+   "errs": 0,
+   "overflow": false
+  }
+ }
+}

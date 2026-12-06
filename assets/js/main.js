@@ -162,4 +162,22 @@
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
     });
   }
+
+  /* Plan d'accès : la carte Google n'est chargée qu'à la demande (vie privée, poids de page) */
+  var map = document.querySelector(".map[data-map-src]");
+  if (map) {
+    var mapBtn = map.querySelector("[data-map-load]");
+    mapBtn.hidden = false;
+    mapBtn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = map.dataset.mapSrc;
+      f.title = "Carte : emplacement d’IFPQA à Ouagadougou";
+      f.loading = "lazy";
+      f.referrerPolicy = "no-referrer-when-downgrade";
+      f.allowFullscreen = true;
+      map.appendChild(f);
+      map.querySelector(".map-placeholder").remove();
+      f.focus();
+    });
+  }
 })();

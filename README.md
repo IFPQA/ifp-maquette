@@ -41,4 +41,4 @@ Après une modification dans `src/`, lancer `python build.py`.
 - Faire valider par l’IFPQA les tarifs, horaires, adresse précise et numéros.
 - Retirer `<meta name="robots" content="noindex">` dans `src/partials/layout.html`.
 - Retirer la mention « Proposition de maquette réalisée par HABEK » dans `src/partials/footer.html`.
-- Ajouter le plan d’accès (Google Maps) une fois l’emplacement exact confirmé.
+- Plan d’accès ajouté sur la page Contact (emplacement fourni par l’IFPQA en décembre 2026 : Patte d’Oie, Ouagadougou, code Google 8FGW+VP3). Frais d’inscription de 25 000 F confirmés à la même date.

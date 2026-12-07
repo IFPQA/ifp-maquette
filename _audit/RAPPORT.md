@@ -146,4 +146,11 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
   - mention « au-delà de deux engins, prix sur demande » dans les notes et la FAQ des tarifs.
 - **Phrase du héros** : « une formation théorique et pratique, en classe et sur de vrais engins ».
 - **Textes d’interface** (§6, point 6) : validés.
-- **Toujours en attente** : le numéro à remplacer et les nouvelles photos de la galerie.
+- **Numéro remplacé** : le +226 74 96 58 58 est retiré partout.
+  - Boutons « Appeler » (barre d’action, menu mobile, Formations, Admission) : +226 70 81 88 50.
+  - Pied de page : +226 70 81 88 50 et +226 07 85 01 01 (WhatsApp) à sa place.
+  - Page Contact : la ligne du 74 est supprimée (les deux numéros y figuraient déjà).
+  - Données structurées : 25 37 11 22, 70 81 88 50, 07 85 01 01.
+- **Galerie** : 13 nouvelles photos (41 au total), en 3 tailles plafonnées à la taille d’origine (1080 px au plus), métadonnées retirées.
+  - Écartées : 2 photos déjà présentes à l’identique, et une seconde prise de la photo du héros.
+  - À vérifier par IFPQA : les 6 photos de levage (grue, élingues) sont classées « En entreprise ».

@@ -47,7 +47,6 @@ Adresse : **https://ifpqa.com**, réglée par défaut dans `build.py`. `python b
 3. Chez l’hébergeur : activer HTTPS, rediriger `www.ifpqa.com` vers `ifpqa.com`, et activer la compression gzip ou brotli (HTML, CSS, JS).
 4. Après la mise en ligne : déclarer `https://ifpqa.com/sitemap.xml` dans Google Search Console.
 
-## En attente d’IFPQA
+## Ajouter des photos à la galerie
 
-- Numéro de téléphone à remplacer (lequel, et par quel numéro).
-- Nouvelles photos pour la galerie : 3 tailles WebP (400, 800 et 1400 px) dans `assets/img/`, une entrée par photo dans `src/pages/galerie.html`.
+Pour chaque photo : 3 tailles WebP (400, 800 et 1400 px de large, sans dépasser la taille d’origine) dans `assets/img/`, puis une entrée dans `src/pages/galerie.html` avec sa catégorie (`data-cat` : `engins`, `promotions`, `securite`, `mecanique` ou `entreprise`) et un texte alternatif. Lancer ensuite `python build.py`.

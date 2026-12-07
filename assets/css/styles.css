@@ -145,7 +145,8 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--leading-tight); margin: 0 0 .5em; letter-spacing: .005em; }
 /* Texte agrandi (zoom 200 %) : un mot ou une référence trop longs se coupent au lieu de déborder */
-h1, h2, h3, h4 { overflow-wrap: break-word; hyphens: auto; }
+h1, h2, h3, h4 { overflow-wrap: break-word; }
+@media (max-width: 400px) { h1, h2, h3, h4 { hyphens: auto; } }
 p, li, dd, td { overflow-wrap: break-word; }
 h1 { font-size: var(--text-h1); font-weight: 800; text-transform: uppercase; }
 h2 { font-size: var(--text-h2); font-weight: 800; text-transform: uppercase; }

@@ -26,7 +26,7 @@ Pour tester sur ordinateur : outils de développement de Chrome (F12), puis mode
 
 ```
 index.html … contact.html   pages générées (ne pas modifier directement)
-src/partials/                en-tête, pied de page, icônes, gabarit commun
+src/partials/                en-tête, pied de page, icônes, références, gabarit commun
 src/pages/                   contenu de chaque page
 assets/css/styles.css        styles (mobile d’abord), source à modifier
 assets/css/styles.min.css    version réduite générée par build.py (ne pas modifier)

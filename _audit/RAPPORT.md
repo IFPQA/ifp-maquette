@@ -154,3 +154,6 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
 - **Galerie** : 13 nouvelles photos (41 au total), en 3 tailles plafonnées à la taille d’origine (1080 px au plus), métadonnées retirées.
   - Écartées : 2 photos déjà présentes à l’identique, et une seconde prise de la photo du héros.
   - À vérifier par IFPQA : les 6 photos de levage (grue, élingues) sont classées « En entreprise ».
+- **Galerie, second envoi** : 14 photos de plus (55 au total) ; 2 écartées car déjà présentes.
+  - 7 photos en salle de cours, sous un nouveau filtre « En classe » (texte d’interface ajouté).
+  - 3 photos d’apprenantes en cabine et 4 photos de chargeuse, sous « Conduite d’engins ».

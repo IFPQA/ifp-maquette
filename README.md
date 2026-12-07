@@ -49,4 +49,4 @@ Adresse : **https://ifpqa.com**, réglée par défaut dans `build.py`. `python b
 
 ## Ajouter des photos à la galerie
 
-Pour chaque photo : 3 tailles WebP (400, 800 et 1400 px de large, sans dépasser la taille d’origine) dans `assets/img/`, puis une entrée dans `src/pages/galerie.html` avec sa catégorie (`data-cat` : `engins`, `promotions`, `securite`, `mecanique` ou `entreprise`) et un texte alternatif. Lancer ensuite `python build.py`.
+Pour chaque photo : 3 tailles WebP (400, 800 et 1400 px de large, sans dépasser la taille d’origine) dans `assets/img/`, puis une entrée dans `src/pages/galerie.html` avec sa catégorie (`data-cat` : `engins`, `classe`, `promotions`, `securite`, `mecanique` ou `entreprise`) et un texte alternatif. Lancer ensuite `python build.py`.

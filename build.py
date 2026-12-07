@@ -41,6 +41,7 @@ def render(page: Path):
     out = out.replace("{{header}}", read("header"))
     out = out.replace("{{footer}}", read("footer"))
     out = out.replace("{{main}}", body)
+    out = out.replace("{{references}}", read("references"))
     out = out.replace("{{head_extra}}", meta.get("head_extra", ""))
     out = out.replace("{{site_url}}", SITE_URL)
     for key in ("title", "description"):

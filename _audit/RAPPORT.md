@@ -157,3 +157,6 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
 - **Galerie, second envoi** : 14 photos de plus (55 au total) ; 2 écartées car déjà présentes.
   - 7 photos en salle de cours, sous un nouveau filtre « En classe » (texte d’interface ajouté).
   - 3 photos d’apprenantes en cabine et 4 photos de chargeuse, sous « Conduite d’engins ».
+- **Retours après partage de l’aperçu** :
+  - Mécanique des engins de mines : coût passé de 1 200 000 F à **975 000 F** (carte de l’accueil, page Formations).
+  - Nouvelle section « Ils nous ont fait confiance » (`src/partials/references.html`, insérée par `{{references}}`) sur l’accueil et L’institut : les 18 entreprises et institutions communiquées par IFPQA, en liste de noms (pas de logos).

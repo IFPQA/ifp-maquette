@@ -160,3 +160,8 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
 - **Retours après partage de l’aperçu** :
   - Mécanique des engins de mines : coût passé de 1 200 000 F à **975 000 F** (carte de l’accueil, page Formations).
   - Nouvelle section « Ils nous ont fait confiance » (`src/partials/references.html`, insérée par `{{references}}`) sur l’accueil et L’institut : les 18 entreprises et institutions communiquées par IFPQA, en liste de noms (pas de logos).
+- **Parc d’engins illustré** : 9 illustrations vectorielles au même style, aux couleurs de la marque (`src/partials/engins.html`, insérées par `{{engins}}` sur l’accueil et Formations).
+  - Formations : grille « Le parc d’engins » (pelle hydraulique, chargeur, dumper articulé, tractopelle, bulldozer, Manitou, niveleuse, grue mobile, chariot élévateur).
+  - Accueil : chaque engin des deux formules a sa petite illustration.
+  - Les photos du catalogue envoyé (Manitou, Toyota, CAT, Volvo, Case, XCMG) sont des visuels de fabricants, protégés : non utilisées.
+  - **À confirmer par IFPQA** : le chariot élévateur est nouveau dans la liste ; à quelle formule de prix appartient-il (425 000 F ou 525 000 F) ?

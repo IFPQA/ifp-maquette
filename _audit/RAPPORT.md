@@ -164,4 +164,5 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
   - Formations : grille « Le parc d’engins » (pelle hydraulique, chargeur, dumper articulé, tractopelle, bulldozer, Manitou, niveleuse, grue mobile, chariot élévateur).
   - Accueil : chaque engin des deux formules a sa petite illustration.
   - Les photos du catalogue envoyé (Manitou, Toyota, CAT, Volvo, Case, XCMG) sont des visuels de fabricants, protégés : non utilisées.
-  - **À confirmer par IFPQA** : le chariot élévateur est nouveau dans la liste ; à quelle formule de prix appartient-il (425 000 F ou 525 000 F) ?
+  - Chariot élévateur (précisé par IFPQA) : formation d’une semaine à 350 000 F. Ajouté à la page Formations (durée et tableau de tarif) et à l’accueil (bloc dédié sous les deux formules).
+  - À confirmer par IFPQA : les frais d’inscription de 25 000 F s’appliquent-ils aussi au chariot élévateur ?

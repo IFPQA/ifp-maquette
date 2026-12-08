@@ -148,7 +148,7 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
 - **Textes d’interface** (§6, point 6) : validés.
 - **Numéro remplacé** : le +226 74 96 58 58 est retiré partout.
   - Boutons « Appeler » (barre d’action, menu mobile, Formations, Admission) : +226 70 81 88 50.
-  - Pied de page : +226 70 81 88 50 et +226 07 85 01 01 (WhatsApp) à sa place.
+  - Pied de page : +226 70 81 88 50 et +226 07 85 01 01 à sa place.
   - Page Contact : la ligne du 74 est supprimée (les deux numéros y figuraient déjà).
   - Données structurées : 25 37 11 22, 70 81 88 50, 07 85 01 01.
 - **Galerie** : 13 nouvelles photos (41 au total), en 3 tailles plafonnées à la taille d’origine (1080 px au plus), métadonnées retirées.
@@ -165,4 +165,8 @@ Profil lent : CPU ×4, ~1,6 Mb/s, 150 ms de latence, cache désactivé, médiane
   - Accueil : chaque engin des deux formules a sa petite illustration.
   - Les photos du catalogue envoyé (Manitou, Toyota, CAT, Volvo, Case, XCMG) sont des visuels de fabricants, protégés : non utilisées.
   - Chariot élévateur (précisé par IFPQA) : formation d’une semaine à 350 000 F. Ajouté à la page Formations (durée et tableau de tarif) et à l’accueil (bloc dédié sous les deux formules).
-  - À confirmer par IFPQA : les frais d’inscription de 25 000 F s’appliquent-ils aussi au chariot élévateur ?
+- **Retours de M. Zongo (8 décembre)** :
+  - Le +226 07 85 01 01 n’est pas un numéro WhatsApp : icône téléphone et lien d’appel (page Contact, pied de page). Le bloc Contact s’intitule désormais « Téléphone ».
+  - IFPQA est uniquement à Ouagadougou : « Zones desservies : Ouaga 2000 · Bobo-Dioulasso » devient « Implantation : Ouaga 2000, Ouagadougou » ; Bobo-Dioulasso retiré des données structurées.
+  - Le permis n’est pas obligatoire pour suivre la formation en conduite d’engins ; il est nécessaire pour postuler à un recrutement (conditions et FAQ d’Admission, note de Formations, description de la page).
+  - « Frais d’inscription et de prise en charge » devient « Frais d’inscription » (Admission, Formations).

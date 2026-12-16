@@ -1,0 +1,12 @@
+// Déploiement Cloudflare Workers (site statique).
+// Commande de construction : mkdir -p dist && cp -r *.html *.txt *.xml assets dist
+// Commande de déploiement  : npx wrangler deploy --assets dist --name ifp-maquette --compatibility-date 2025-06-01
+{
+  "name": "ifp-maquette",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    // Adresse inconnue : affiche 404.html (avec le code 404).
+    "not_found_handling": "404-page"
+  }
+}

@@ -40,12 +40,20 @@ Après une modification dans `src/`, lancer `python build.py`.
 
 ## Mise en ligne
 
-Adresse : **https://ifpqa.com**, réglée par défaut dans `build.py`. `python build.py` produit les URL absolues (canonical, og:url, og:image, données structurées), `robots.txt` et `sitemap.xml`.
+Le site est hébergé sur **Cloudflare Workers** (projet `ifp-maquette`, relié au dépôt GitHub, branche `main`) et servi sur **https://ifpqa.com**. Chaque fusion dans `main` redéploie le site.
 
-1. Lancer `python build.py`. Pour une préproduction sur une autre adresse : `IFPQA_SITE_URL=https://test.ifpqa.com python build.py` (sous PowerShell : `$env:IFPQA_SITE_URL="https://test.ifpqa.com"; python build.py`).
-2. Publier à la racine de ifpqa.com : les pages HTML, `assets/`, `robots.txt` et `sitemap.xml`, sans `src/`, `_audit/` ni `build.py`.
-3. Chez l’hébergeur : activer HTTPS, rediriger `www.ifpqa.com` vers `ifpqa.com`, et activer la compression gzip ou brotli (HTML, CSS, JS).
-4. Après la mise en ligne : déclarer `https://ifpqa.com/sitemap.xml` dans Google Search Console.
+Réglages du projet (Paramètres → Build) :
+
+- Commande de construction : `mkdir -p dist && cp -r *.html *.txt *.xml assets dist`
+- Commande de déploiement : `npx wrangler deploy --assets dist --name ifp-maquette --compatibility-date 2025-06-01`
+
+La construction copie uniquement le site dans `dist/` : `src/`, `_audit/`, `build.py` et le README ne sont pas publiés. `wrangler.jsonc` fait afficher `404.html` pour toute adresse inconnue.
+
+Cloudflare sert les pages sans « .html » (`/formations`) et redirige `formations.html` vers cette adresse. Le sitemap, les balises canonical et og:url utilisent donc ces adresses courtes.
+
+Avant chaque envoi : modifier `src/`, lancer `python build.py`, puis commiter les pages générées. Pour une préproduction sur une autre adresse : `IFPQA_SITE_URL=https://test.ifpqa.com python build.py`.
+
+Côté Cloudflare : « Always Use HTTPS » activé, `www.ifpqa.com` ajouté comme domaine et redirigé vers `ifpqa.com`. Sitemap à déclarer dans Google Search Console : `https://ifpqa.com/sitemap.xml`.
 
 ## Ajouter des photos à la galerie
 

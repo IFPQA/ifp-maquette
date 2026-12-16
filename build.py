@@ -4,6 +4,13 @@ Usage : python build.py
 
 L'adresse du site (https://ifpqa.com) sert aux URL absolues : canonical,
 og:url, og:image, données structurées, robots.txt et sitemap.xml.
+Ces URL sont sans « .html » (https://ifpqa.com/formations) : c'est la forme
+que sert Cloudflare, qui redirige formations.html vers /formations.
+Les liens internes gardent « .html » pour que le site marche aussi en local.
+
+src/pages/404.html devient 404.html : la page « introuvable », servie par
+Cloudflare pour toute adresse inconnue (voir wrangler.jsonc). Elle n'est ni
+indexée ni dans le sitemap.
 Pour construire avec une autre adresse (préproduction, par exemple) :
   Windows (PowerShell) : $env:IFPQA_SITE_URL="https://test.ifpqa.com"; python build.py
   macOS / Linux        : IFPQA_SITE_URL=https://test.ifpqa.com python build.py
@@ -47,7 +54,13 @@ def render(page: Path):
     out = out.replace("{{site_url}}", SITE_URL)
     for key in ("title", "description"):
         out = out.replace("{{" + key + "}}", meta[key])
-    path = "" if slug == "index" else f"{slug}.html"
+    path = "" if slug == "index" else slug
+    if slug == "404":
+        # Servie à n'importe quelle adresse (/a/b/c) : base « / » pour que les
+        # chemins relatifs (assets/…, formations.html) partent de la racine.
+        out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
+        out = out.replace("  {{canonical}}\n", '  <meta name="robots" content="noindex">\n')
+        out = out.replace("  {{og_url}}\n", "")
     if SITE_URL:
         url = f"{SITE_URL}/{path}"
         out = out.replace("{{canonical}}", f'<link rel="canonical" href="{url}">')
@@ -85,7 +98,7 @@ def write_seo_files():
     with open(ROOT / "robots.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     urls = "".join(
-        f"  <url><loc>{SITE_URL}/{'' if n == 'index' else n + '.html'}</loc></url>\n" for n in NAV
+        f"  <url><loc>{SITE_URL}/{'' if n == 'index' else n}</loc></url>\n" for n in NAV
     )
     with open(ROOT / "sitemap.xml", "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
